@@ -35,41 +35,6 @@ import time
 from qedclib import metrics
 import execute as ex
 
-class BenchmarkResultManager:
-    def __init__(self, base_output_dir="."):
-        timestamp = datetime.now().strftime("%d-%m-%Y-%H-%M-%S")
-        self.run_folder_name = f"benchmark_loop_run-{timestamp}"
-        self.root_dir = os.path.join(base_output_dir, self.run_folder_name)
-        
-        os.makedirs(self.root_dir, exist_ok=True)
-        print(f"[*] Benchmark results will be saved under: {self.root_dir}")
-
-    def get_target_directory(self, benchmark_name: str, backend_name: str) -> str:
-        target_dir = os.path.join(self.root_dir, benchmark_name, backend_name)
-        os.makedirs(target_dir, exist_ok=True)
-        return target_dir
-
-    def save_and_intercept_plots(self, target_dir: str, prefix: str = "plot"):
-        """
-        Saves all currently open matplotlib figures to the target directory 
-        before they are displayed or cleared.
-        """
-        fig_nums = plt.get_fignums()
-        saved_paths = []
-        
-        if not fig_nums:
-            print(f"[!] Warning: No active matplotlib figures found to save for {prefix}.")
-            return saved_paths
-
-        for i, fig_num in enumerate(fig_nums, start=1):
-            fig = plt.figure(fig_num)
-            file_path = os.path.join(target_dir, f"{prefix}_plot_{i}.png")
-            fig.savefig(file_path, bbox_inches='tight', dpi=300)
-            saved_paths.append(file_path)
-            
-        print(f"-> Successfully saved {len(saved_paths)} plots to: {target_dir}")
-        return saved_paths
-
 
 class ConfigurableBackend:
     """
@@ -180,96 +145,101 @@ benchmark_specific_configs = [
     {"module": vqe_benchmark, "args": {"method": 1, "api": None}}  # Uses defaults
 ]
 
+benchmark_specific_configs = [
+    {"module": bv_benchmark, "args": {"method": 1}},
+    {"module": ae_benchmark, "args": {"num_state_qubits": 1, "api": None}},  # Uses defaults
+    {"module": dj_benchmark, "args": {"api": None}}
+]
+
 backend_configs = [
     {"backend": "fake_sherbrooke", "args": {"num_qubits": benchmark_global_configs["max_qubits"], "device": "CPU", "simulation_method": "statevector"}},
     {"backend": "fake_kolkata", "args": {"num_qubits": benchmark_global_configs["max_qubits"], "device": "CPU", "simulation_method": "statevector"}},
     {"backend": "fake_aachen", "args": {"num_qubits": benchmark_global_configs["max_qubits"], "device": "CPU", "simulation_method": "statevector"}}        
 ]
 
-optimization_level= 1  
+optimization_levels= [0, 1, 2, 3]  # Optimization levels to test
 
 
 # Benchmark loop: Iterate over each benchmark and each backend, execute the circuits, and collect metrics.
 
-# result_manager = BenchmarkResultManager()
+for backend_item in backend_configs:
+    sim_name = backend_item["backend"]
+    sim = ConfigurableBackend(sim_name, **backend_item["args"]).configured_backend()
+    print(sim)  # Print the backend configuration for debugging purposes
+    print(f"\n[*] Running on backend: {sim_name}")
 
-# TODO: Store app metrics and plots inside __data and __images
-
-for benchmark_item in benchmark_specific_configs:
-    benchmark = benchmark_item["module"]
-    args = benchmark_item["args"]
-    print(f"\nRunning benchmark: {str(benchmark)}")
-    circuits, metadata = benchmark.get_circuits(**benchmark_global_configs, **args)
-    metadata.save_cir
-    # Flatten for direct execution
-    flat_circuits = [circuits[nq][cid] for nq in circuits if isinstance(circuits[nq], dict) for cid in circuits[nq]]
-    
-    # Execute the circuits on the configured backend
-    for backend_item in backend_configs:
-        metadata.pop("subtitle", None)
-        metrics.circuit_metrics = metadata
-        # Compute gate counts and circuit depth, algorithmic and normalized
-        ex.compute_all_circuit_metrics(circuits)
-  
-        # Configure the backend
-        sim_name = backend_item["backend"]
-        sim = ConfigurableBackend(sim_name, **backend_item["args"]).configured_backend()
-
-        print(f"\nExecuting on backend: {sim_name} with {len(flat_circuits)} circuits")
-
-        # TODO: loop over optimization levels
-
-        tqc = transpile(flat_circuits, backend=sim, optimization_level=optimization_level)
-        ts = time.time()  
-        result = sim.run(tqc, shots=num_shots).result()  # Run the circuits on the backend and get the result
-        elapsed_time = time.time() - ts
-
-        print(f"Executed {len(flat_circuits)} circuits in {elapsed_time:.3f} secs")
-    
-        # Define execution handler: called for each circuit to compute and store fidelity.
-        def execution_handler(qc, result, num_qubits, circuit_id, num_shots):
-            _, fidelity = benchmark.analyze_and_print_result(qc, result, int(num_qubits), int(num_shots),
-                    s_int=int(circuit_id))
-            metrics.store_metric(num_qubits, circuit_id, 'fidelity', fidelity)
-
-        # Register the handler and process all circuit results.
-        # This stores timing metrics and calls execution_handler for each circuit. (for postprocessing)
-        ex.init_execution(execution_handler)
-        ex.process_circuit_results(circuits, result, elapsed_time=elapsed_time, num_shots=num_shots)
-
-        # Compute statistics for metrics.
-        metrics.aggregate_metrics()
-
-        # Plotting --------------------------
-        benchmark_name = benchmark.__name__
-        provider_name = "IBM"
-        device_name = sim_name
-
-        # Set plot titles.
-        benchmark_title = f"{benchmark_name}"
-        subtitle = f"Benchmark Results - {benchmark_title} {provider_name}"
-        metrics.circuit_metrics["subtitle"] = f"device = {device_name}"
-
-        # Determine which metrics to plot.
-        filters = ["execute", "fidelity", "hf_fidelity", "depth", "2q", "vbplot"]
-
-        # Generate and show the plots via QED-C metrics
-        metrics.plot_metrics(subtitle, filters=filters)
-
-        # Save them into the structured folder path (benchmark / backend / opt_level)
-        # target_dir = os.path.join(result_manager.root_dir, benchmark_name, sim_name)
-        # os.makedirs(target_dir, exist_ok=True)
-        
-        # result_manager.save_and_intercept_plots(
-        #     target_dir, 
-        #     prefix=f"{benchmark_name}_{sim_name}_opt{optimization_level}"
-        # )
-
-        # # Clear figures from memory before the next loop iteration
-        # plt.close('all')
+    for idx_1, benchmark_item in enumerate(benchmark_specific_configs):
+        benchmark = benchmark_item["module"]
+        print(f"\n   [*] Running benchmark: {benchmark.__name__}")
+        args = benchmark_item["args"]
+        method = args.get("method", None)  # Default method is 1 if not specified
 
 
+        for idx_2, optimization_level in enumerate(optimization_levels):
+            # print(f"circuit metrics: {metrics.circuit_metrics}")
+            print(f"\n      [*] Optimization level: {optimization_level}")
 
+            metrics.init_metrics()  # NOTE: This is the line that was MISSING. Without this line, all of the plots and metrics will remain fixed to the first optimization level, and the metrics will not be updated for subsequent optimization levels. Without this, ALL of the plots will look the same
 
+            circuits, metadata = benchmark.get_circuits(**benchmark_global_configs, **args)
+            metadata.pop("subtitle", None)  # Remove subtitle if it exists
+            metrics.circuit_metrics = metadata
+            # Compute gate counts and circuit depth, algorithmic and normalized
+            ex.compute_all_circuit_metrics(circuits)
+            # Flatten for direct execution
+            flat_circuits = [circuits[nq][cid] for nq in circuits if isinstance(circuits[nq], dict) for cid in circuits[nq]]
 
+            tqc = transpile(flat_circuits, backend=sim, optimization_level=optimization_level)
+            ts = time.time()  # Time Start (a timestamp recording when execution began, this allows the script to measure how long the execution took)
+            result = sim.run(tqc, shots=num_shots).result()  # "sim.run(...)" sends the array of transpiled circuits (tqc) to the simulator to execute them. "shots=num_shots" specifies how many times each quantum circuit is run (sampled) to collect measurement statistics. ".result()" blocks execution until the simulation finishes and gathers the output data.
+            elapsed_time = time.time() - ts
 
+            # Define execution handler: called for each circuit to compute and store fidelity.
+            def execution_handler(qc, result, num_qubits, circuit_id, num_shots):
+                _, fidelity = benchmark.analyze_and_print_result(qc, result, int(num_qubits), int(num_shots),
+                        s_int=int(circuit_id))
+                metrics.store_metric(num_qubits, circuit_id, 'fidelity', fidelity)  # this function updates the metrics.circuit_metrics dictionary with the fidelity value for the given circuit
+
+            # Register the handler and process all circuit results.
+            # This stores timing metrics and calls execution_handler for each circuit.
+            ex.init_execution(execution_handler)
+            ex.process_circuit_results(circuits, result, elapsed_time=elapsed_time, num_shots=num_shots)
+
+            # Compute statistics for metrics.
+            metrics.aggregate_metrics()  # this function computes aggregate statistics (like mean, median, etc.) for the metrics stored in metrics.circuit_metrics and updates the dictionary accordingly
+
+            # test --------------------------------------------------------------------------
+            # print(f"circuit metrics: {metrics.circuit_metrics}")
+            if idx_1 > 0:
+                print(old_metrics == metrics.circuit_metrics)  # check if the last two circuits are the same (for debugging purposes)
+                print(old_circuits == circuits)  # check if the last two circuits are the same (for debugging purposes)
+            old_metrics = metrics.circuit_metrics
+            old_circuits = circuits
+            # test --------------------------------------------------------------------------
+
+            # Save metrics to file
+            metrics.data_suffix = f"/opt_lvl{optimization_level}" # Set data_suffix to create subdirectories
+            metrics.show_plot_images = False
+            metrics.save_plot_images = True
+            os.makedirs(f"__data/DATA-{sim_name}", exist_ok=True) 
+            new_qubit_group = getattr(benchmark, "mid_circuit_qubit_group", None)
+            metrics.save_app_metrics(benchmark.__name__, method=method, transform_qubit_group=(method == 2), new_qubit_group=new_qubit_group, backend_id=sim_name)
+
+            # Plotting --------------------------
+            print("start plotting")
+            # Set information for plot titles.
+            benchmark_name = benchmark.__name__
+            provider_name = "IBM"
+            device_name = sim_name
+
+            # Set plot titles.
+            benchmark_title = f"{benchmark_name} (Method 1)"
+            subtitle = f"Benchmark Results - {benchmark_title} - {provider_name}"
+            metrics.circuit_metrics["subtitle"] = f"device = {device_name}"
+
+            # Determine which metrics to plot.
+            filters = ["execute", "fidelity", "hf_fidelity", "depth", "2q", "vbplot"]
+
+            # Plot the metrics.
+            # metrics.end_metrics()
+            metrics.plot_metrics(subtitle, filters=filters)

@@ -38,6 +38,10 @@ import matplotlib.cm as cm
 import matplotlib
 import copy
 
+# Experimental implementation ====================================================
+from .store_plot import save_plt_objects
+# Experimental implementation ====================================================
+
 # Compatibility shim for matplotlib < 3.9 (cm.get_cmap) vs >= 3.9 (colormaps[])
 def _get_cmap(name):
     try:
@@ -907,7 +911,7 @@ def get_appname_from_title(suptitle):
 # Save current benchmark metrics to the shared data file.
 # Key format: "{benchmark_name} ({method})" when method is not None, else "{benchmark_name}".
 def save_app_metrics(benchmark_name, method=None,
-                     transform_qubit_group=False, new_qubit_group=None):
+                     transform_qubit_group=False, new_qubit_group=None, backend_id=None):  # TODO: experimental code: the backend_id argument was not part of the orginal code
 
     if not save_metrics or not mpi.leader():
         return
@@ -917,7 +921,14 @@ def save_app_metrics(benchmark_name, method=None,
     else:
         app_key = benchmark_name
 
-    backend_id = get_backend_id()
+    # original code -----------------
+    # backend_id = get_backend_id()
+    # original code -----------------
+
+    # experimental code -------------
+    # backend_id = "test"
+    # experimental code -------------
+
 
     # Get API from the initialized state
     from qedclib.api import qedc_get_api
@@ -966,7 +977,7 @@ def plot_metrics (suptitle="Circuit Width (Number of Qubits)", transform_qubit_g
     do_fidelities = True
     do_hf_fidelities = False
     do_depths = True
-    do_2qs = False
+    do_2qs = False 
     do_vbplot = True     
     
     # check if we have depth metrics to show
@@ -1372,7 +1383,10 @@ def plot_metrics (suptitle="Circuit Width (Number of Qubits)", transform_qubit_g
     # save plot image to file
     if save_plot_images:
         save_plot_image(plt, f"{appname}-metrics" + suffix, backend_id) 
-            
+        # Experimental changes ====================
+        save_plt_objects(plt, storage_type='bar')
+        # Experimental changes ====================
+
     # show the plot for user to see
     if show_plot_images:
         plt.show()
@@ -1445,6 +1459,9 @@ def plot_metrics (suptitle="Circuit Width (Number of Qubits)", transform_qubit_g
         # save plot image to file
         if save_plot_images:
             save_plot_image(plt, f"{appname}-vplot", backend_id) 
+            # Experimental changes ====================
+            save_plt_objects(plt, storage_type='volumetric')
+            # Experimental changes ====================    
         
         #display plot
         if show_plot_images:
@@ -1491,7 +1508,9 @@ def plot_metrics (suptitle="Circuit Width (Number of Qubits)", transform_qubit_g
         # save plot image to file
         if save_plot_images:
             save_plot_image(plt, f"{appname}-vplot-hf", backend_id) 
-        
+            # Experimental changes ====================
+            save_plt_objects(plt, storage_type='volumetric')
+            # Experimental changes ====================
         #display plot
         if show_plot_images:
             plt.show()

@@ -19,6 +19,7 @@ sys.path.insert(0, str(Path(__file__).parent.parent.resolve()))
 import qedclib
 from qedclib import get_kernel, is_leader, metrics
 
+
 benchmark_name = "Bernstein-Vazirani"
 
 np.random.seed(0)
@@ -213,11 +214,13 @@ def plot_results(
 
         if plot_results:
             options = {"method": method, "shots": num_shots, "reps": max_circuits}
+
             metrics.plot_metrics(
                 f"Benchmark Results - {benchmark_name} ({method}) - {api if api is not None else 'Qiskit'}",
                 options=options,
                 transform_qubit_group=transform_qubit_group,
                 new_qubit_group=mid_circuit_qubit_group)
+
 
 
 ############### Run (convenience)
