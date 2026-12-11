@@ -1,0 +1,1465 @@
+{
+  "amplitude_estimation.ae_benchmark": {
+    "api": "qiskit",
+    "backend_id": "statevector_simulator",
+    "circuit_metrics": null,
+    "end_time": 1796940090.9885292,
+    "group_metrics": {
+      "avg_create_times": [
+        0.005,
+        0.007,
+        0.009,
+        0.013,
+        0.023,
+        0.04
+      ],
+      "avg_depths": [
+        74.0,
+        214.0,
+        493.0,
+        1047.0,
+        2148.0,
+        4340.0
+      ],
+      "avg_elapsed_times": [
+        0.044,
+        0.044,
+        0.044,
+        0.044,
+        0.044,
+        0.044
+      ],
+      "avg_exec_creating_times": [],
+      "avg_exec_running_times": [],
+      "avg_exec_times": [
+        0.043,
+        0.043,
+        0.043,
+        0.043,
+        0.043,
+        0.043
+      ],
+      "avg_exec_validating_times": [],
+      "avg_fidelities": [
+        1.0,
+        0.999,
+        0.995,
+        1.0,
+        0.998,
+        0.987
+      ],
+      "avg_hf_fidelities": [
+        1.0,
+        0.999,
+        0.996,
+        1.0,
+        0.998,
+        0.988
+      ],
+      "avg_tr_depths": [
+        52.0,
+        142.0,
+        319.0,
+        729.0,
+        1483.0,
+        2911.0
+      ],
+      "avg_tr_n2qs": [
+        22.0,
+        63.0,
+        145.333,
+        317.0,
+        646.0,
+        1297.0
+      ],
+      "avg_tr_xis": [
+        0.314,
+        0.32,
+        0.326,
+        0.303,
+        0.3,
+        0.305
+      ],
+      "avg_xis": [
+        0.391,
+        0.4,
+        0.404,
+        0.406,
+        0.407,
+        0.407
+      ],
+      "groups": [
+        "3",
+        "4",
+        "5",
+        "6",
+        "7",
+        "8"
+      ],
+      "job_ids": [
+        [],
+        [],
+        [],
+        [],
+        [],
+        []
+      ],
+      "std_create_times": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.001,
+        0.0
+      ],
+      "std_elapsed_times": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "std_exec_times": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "std_fidelities": [
+        0.0,
+        0.0,
+        0.001,
+        0.0,
+        0.002,
+        0.005
+      ],
+      "std_hf_fidelities": [
+        0.0,
+        0.0,
+        0.001,
+        0.0,
+        0.002,
+        0.005
+      ]
+    },
+    "start_time": 1796940093.010508
+  },
+  "bernstein_vazirani.bv_benchmark (1)": {
+    "api": "qiskit",
+    "backend_id": "statevector_simulator",
+    "circuit_metrics": null,
+    "end_time": 1796940111.8163257,
+    "group_metrics": {
+      "avg_create_times": [
+        0.002,
+        0.002,
+        0.002,
+        0.002,
+        0.002,
+        0.002
+      ],
+      "avg_depths": [
+        6.0,
+        7.0,
+        6.0,
+        6.0,
+        8.0,
+        8.0
+      ],
+      "avg_elapsed_times": [
+        0.002,
+        0.002,
+        0.002,
+        0.002,
+        0.002,
+        0.002
+      ],
+      "avg_exec_creating_times": [],
+      "avg_exec_running_times": [],
+      "avg_exec_times": [
+        0.002,
+        0.002,
+        0.002,
+        0.002,
+        0.002,
+        0.002
+      ],
+      "avg_exec_validating_times": [],
+      "avg_fidelities": [
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "avg_hf_fidelities": [
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "avg_tr_depths": [
+        6.0,
+        7.0,
+        6.0,
+        6.0,
+        8.0,
+        8.0
+      ],
+      "avg_tr_n2qs": [
+        1.5,
+        1.667,
+        1.333,
+        1.333,
+        3.0,
+        3.0
+      ],
+      "avg_tr_xis": [
+        0.129,
+        0.106,
+        0.069,
+        0.056,
+        0.103,
+        0.089
+      ],
+      "avg_xis": [
+        0.156,
+        0.142,
+        0.099,
+        0.086,
+        0.158,
+        0.139
+      ],
+      "groups": [
+        "3",
+        "4",
+        "5",
+        "6",
+        "7",
+        "8"
+      ],
+      "job_ids": [
+        [],
+        [],
+        [],
+        [],
+        [],
+        []
+      ],
+      "std_create_times": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "std_elapsed_times": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "std_exec_times": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "std_fidelities": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "std_hf_fidelities": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    "start_time": 1796940113.6928482
+  },
+  "deutsch_jozsa.dj_benchmark": {
+    "api": "qiskit",
+    "backend_id": "statevector_simulator",
+    "circuit_metrics": null,
+    "end_time": 1796940121.5632584,
+    "group_metrics": {
+      "avg_create_times": [
+        0.001,
+        0.0,
+        0.001,
+        0.001,
+        0.001,
+        0.001
+      ],
+      "avg_depths": [
+        7.0,
+        8.0,
+        8.0,
+        8.0,
+        9.0,
+        10.0
+      ],
+      "avg_elapsed_times": [
+        0.002,
+        0.002,
+        0.002,
+        0.002,
+        0.002,
+        0.002
+      ],
+      "avg_exec_creating_times": [],
+      "avg_exec_running_times": [],
+      "avg_exec_times": [
+        0.002,
+        0.002,
+        0.002,
+        0.002,
+        0.002,
+        0.002
+      ],
+      "avg_exec_validating_times": [],
+      "avg_fidelities": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "avg_hf_fidelities": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "avg_tr_depths": [
+        7.0,
+        8.0,
+        8.0,
+        8.0,
+        9.0,
+        10.0
+      ],
+      "avg_tr_n2qs": [
+        1.0,
+        1.5,
+        2.0,
+        2.5,
+        3.0,
+        3.5
+      ],
+      "avg_tr_xis": [
+        0.072,
+        0.072,
+        0.077,
+        0.076,
+        0.079,
+        0.078
+      ],
+      "avg_xis": [
+        0.084,
+        0.088,
+        0.1,
+        0.1,
+        0.107,
+        0.106
+      ],
+      "groups": [
+        "3",
+        "4",
+        "5",
+        "6",
+        "7",
+        "8"
+      ],
+      "job_ids": [
+        [],
+        [],
+        [],
+        [],
+        [],
+        []
+      ],
+      "std_create_times": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "std_elapsed_times": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "std_exec_times": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "std_fidelities": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "std_hf_fidelities": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    "start_time": 1796940123.3949883
+  },
+  "grovers.grovers_benchmark": {
+    "api": "qiskit",
+    "backend_id": "statevector_simulator",
+    "circuit_metrics": null,
+    "end_time": 1796940132.2627385,
+    "group_metrics": {
+      "avg_create_times": [
+        0.002,
+        0.003,
+        0.006,
+        0.006,
+        0.009,
+        0.014,
+        0.019
+      ],
+      "avg_depths": [
+        13.0,
+        25.0,
+        38.0,
+        50.0,
+        70.0,
+        87.0,
+        130.0
+      ],
+      "avg_elapsed_times": [
+        0.006,
+        0.006,
+        0.006,
+        0.006,
+        0.006,
+        0.006,
+        0.006
+      ],
+      "avg_exec_creating_times": [],
+      "avg_exec_running_times": [],
+      "avg_exec_times": [
+        0.006,
+        0.006,
+        0.006,
+        0.006,
+        0.006,
+        0.006,
+        0.006
+      ],
+      "avg_exec_validating_times": [],
+      "avg_fidelities": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "avg_hf_fidelities": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "avg_tr_depths": [
+        13.0,
+        53.0,
+        176.0,
+        607.0,
+        1221.0,
+        2070.0,
+        3779.0
+      ],
+      "avg_tr_n2qs": [
+        2.0,
+        24.0,
+        84.0,
+        288.0,
+        960.0,
+        1920.0,
+        4032.0
+      ],
+      "avg_tr_xis": [
+        0.12,
+        0.293,
+        0.369,
+        0.375,
+        0.423,
+        0.44,
+        0.45
+      ],
+      "avg_xis": [
+        0.116,
+        0.085,
+        0.07,
+        0.059,
+        0.052,
+        0.047,
+        0.04
+      ],
+      "groups": [
+        "2",
+        "3",
+        "4",
+        "5",
+        "6",
+        "7",
+        "8"
+      ],
+      "job_ids": [
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        []
+      ],
+      "std_create_times": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.001,
+        0.001
+      ],
+      "std_elapsed_times": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "std_exec_times": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "std_fidelities": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "std_hf_fidelities": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    "start_time": 1796940133.9999783
+  },
+  "hamiltonian_simulation.hamiltonian_simulation_benchmark (1)": {
+    "api": "qiskit",
+    "backend_id": "statevector_simulator",
+    "circuit_metrics": null,
+    "end_time": 1796940145.1181817,
+    "group_metrics": {
+      "avg_create_times": [
+        0.007,
+        0.011,
+        0.013,
+        0.017,
+        0.021,
+        0.025,
+        0.029
+      ],
+      "avg_depths": [
+        47.0,
+        72.0,
+        82.0,
+        82.0,
+        82.0,
+        82.0,
+        82.0
+      ],
+      "avg_elapsed_times": [
+        0.009,
+        0.009,
+        0.009,
+        0.009,
+        0.009,
+        0.009,
+        0.009
+      ],
+      "avg_exec_creating_times": [],
+      "avg_exec_running_times": [],
+      "avg_exec_times": [
+        0.009,
+        0.009,
+        0.009,
+        0.009,
+        0.009,
+        0.009,
+        0.009
+      ],
+      "avg_exec_validating_times": [],
+      "avg_fidelities": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "avg_hf_fidelities": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "avg_tr_depths": [
+        47.0,
+        72.0,
+        72.0,
+        72.0,
+        72.0,
+        72.0,
+        72.0
+      ],
+      "avg_tr_n2qs": [
+        15.0,
+        30.0,
+        45.0,
+        60.0,
+        75.0,
+        90.0,
+        105.0
+      ],
+      "avg_tr_xis": [
+        0.246,
+        0.268,
+        0.296,
+        0.296,
+        0.309,
+        0.306,
+        0.314
+      ],
+      "avg_xis": [
+        0.246,
+        0.268,
+        0.278,
+        0.282,
+        0.285,
+        0.287,
+        0.288
+      ],
+      "groups": [
+        "2",
+        "3",
+        "4",
+        "5",
+        "6",
+        "7",
+        "8"
+      ],
+      "job_ids": [
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        []
+      ],
+      "std_create_times": [
+        0.0,
+        0.0,
+        0.0,
+        0.001,
+        0.0,
+        0.001,
+        0.001
+      ],
+      "std_elapsed_times": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "std_exec_times": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "std_fidelities": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "std_hf_fidelities": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    "start_time": 1796940146.9129488
+  },
+  "hhl.qiskit.hhl_benchmark (1)": {
+    "api": "qiskit",
+    "backend_id": "statevector_simulator",
+    "circuit_metrics": null,
+    "end_time": 1796940158.0607355,
+    "group_metrics": {
+      "avg_create_times": [
+        0.002,
+        0.004,
+        0.006,
+        0.005,
+        0.007
+      ],
+      "avg_depths": [
+        76.0,
+        148.0,
+        225.0,
+        153.0,
+        229.0
+      ],
+      "avg_elapsed_times": [
+        0.009,
+        0.009,
+        0.009,
+        0.009,
+        0.009
+      ],
+      "avg_exec_creating_times": [],
+      "avg_exec_running_times": [],
+      "avg_exec_times": [
+        0.009,
+        0.009,
+        0.009,
+        0.009,
+        0.009
+      ],
+      "avg_exec_validating_times": [],
+      "avg_fidelities": [
+        0.565,
+        0.951,
+        0.917,
+        0.972,
+        0.996
+      ],
+      "avg_hf_fidelities": [
+        0.923,
+        0.995,
+        0.992,
+        0.985,
+        0.998
+      ],
+      "avg_tr_depths": [
+        84.0,
+        146.0,
+        217.0,
+        212.0,
+        317.0
+      ],
+      "avg_tr_n2qs": [
+        36.0,
+        68.0,
+        104.0,
+        120.0,
+        180.0
+      ],
+      "avg_tr_xis": [
+        0.286,
+        0.311,
+        0.328,
+        0.322,
+        0.337
+      ],
+      "avg_xis": [
+        0.252,
+        0.263,
+        0.275,
+        0.259,
+        0.27
+      ],
+      "groups": [
+        "4",
+        "5",
+        "6",
+        "7",
+        "8"
+      ],
+      "job_ids": [
+        [],
+        [],
+        [],
+        [],
+        []
+      ],
+      "std_create_times": [
+        0.0,
+        0.0,
+        0.001,
+        0.0,
+        0.0
+      ],
+      "std_elapsed_times": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "std_exec_times": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "std_fidelities": [
+        0.231,
+        0.027,
+        0.039,
+        0.012,
+        0.002
+      ],
+      "std_hf_fidelities": [
+        0.05,
+        0.003,
+        0.004,
+        0.006,
+        0.001
+      ]
+    },
+    "start_time": 1796940159.7844837
+  },
+  "hidden_shift.hs_benchmark (1)": {
+    "api": "qiskit",
+    "backend_id": "statevector_simulator",
+    "circuit_metrics": null,
+    "end_time": 1796940168.3997886,
+    "group_metrics": {
+      "avg_create_times": [
+        0.002,
+        0.003,
+        0.003,
+        0.003
+      ],
+      "avg_depths": [
+        8.0,
+        8.0,
+        8.0,
+        8.0
+      ],
+      "avg_elapsed_times": [
+        0.003,
+        0.003,
+        0.003,
+        0.003
+      ],
+      "avg_exec_creating_times": [],
+      "avg_exec_running_times": [],
+      "avg_exec_times": [
+        0.003,
+        0.003,
+        0.003,
+        0.003
+      ],
+      "avg_exec_validating_times": [],
+      "avg_fidelities": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "avg_hf_fidelities": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "avg_tr_depths": [
+        16.0,
+        17.0,
+        17.0,
+        17.0
+      ],
+      "avg_tr_n2qs": [
+        2.0,
+        4.0,
+        6.0,
+        8.0
+      ],
+      "avg_tr_xis": [
+        0.091,
+        0.09,
+        0.091,
+        0.091
+      ],
+      "avg_xis": [
+        0.189,
+        0.207,
+        0.215,
+        0.215
+      ],
+      "groups": [
+        "2",
+        "4",
+        "6",
+        "8"
+      ],
+      "job_ids": [
+        [],
+        [],
+        [],
+        []
+      ],
+      "std_create_times": [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "std_elapsed_times": [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "std_exec_times": [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "std_fidelities": [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "std_hf_fidelities": [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    "start_time": 1796940170.0661547
+  },
+  "monte_carlo.mc_benchmark (2)": {
+    "api": "qiskit",
+    "backend_id": "statevector_simulator",
+    "circuit_metrics": null,
+    "end_time": 1796940181.7042294,
+    "group_metrics": {
+      "avg_create_times": [
+        0.011,
+        0.013,
+        0.022,
+        0.038,
+        0.072
+      ],
+      "avg_depths": [
+        199.0,
+        461.0,
+        982.0,
+        2018.0,
+        4081.0
+      ],
+      "avg_elapsed_times": [
+        0.059,
+        0.059,
+        0.059,
+        0.059,
+        0.059
+      ],
+      "avg_exec_creating_times": [],
+      "avg_exec_running_times": [],
+      "avg_exec_times": [
+        0.058,
+        0.058,
+        0.058,
+        0.058,
+        0.058
+      ],
+      "avg_exec_validating_times": [],
+      "avg_fidelities": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "avg_hf_fidelities": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "avg_tr_depths": [
+        187.0,
+        427.0,
+        901.0,
+        1842.0,
+        3714.0
+      ],
+      "avg_tr_n2qs": [
+        72.0,
+        168.0,
+        358.0,
+        734.0,
+        1480.0
+      ],
+      "avg_tr_xis": [
+        0.263,
+        0.265,
+        0.267,
+        0.268,
+        0.268
+      ],
+      "avg_xis": [
+        0.352,
+        0.354,
+        0.354,
+        0.355,
+        0.355
+      ],
+      "groups": [
+        "4",
+        "5",
+        "6",
+        "7",
+        "8"
+      ],
+      "job_ids": [
+        [],
+        [],
+        [],
+        [],
+        []
+      ],
+      "std_create_times": [
+        0.002,
+        0.0,
+        0.001,
+        0.001,
+        0.002
+      ],
+      "std_elapsed_times": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "std_exec_times": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "std_fidelities": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "std_hf_fidelities": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    "start_time": 1796940183.515028
+  },
+  "phase_estimation.pe_benchmark": {
+    "api": "qiskit",
+    "backend_id": "statevector_simulator",
+    "circuit_metrics": null,
+    "end_time": 1796940208.2326064,
+    "group_metrics": {
+      "avg_create_times": [
+        0.011,
+        0.011,
+        0.012,
+        0.015,
+        0.018,
+        0.022
+      ],
+      "avg_depths": [
+        16.0,
+        27.0,
+        41.0,
+        58.0,
+        78.0,
+        101.0
+      ],
+      "avg_elapsed_times": [
+        0.005,
+        0.005,
+        0.005,
+        0.005,
+        0.005,
+        0.005
+      ],
+      "avg_exec_creating_times": [],
+      "avg_exec_running_times": [],
+      "avg_exec_times": [
+        0.005,
+        0.005,
+        0.005,
+        0.005,
+        0.005,
+        0.005
+      ],
+      "avg_exec_validating_times": [],
+      "avg_fidelities": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "avg_hf_fidelities": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "avg_tr_depths": [
+        17.0,
+        30.0,
+        43.0,
+        61.0,
+        82.0,
+        106.0
+      ],
+      "avg_tr_n2qs": [
+        4.333,
+        10.333,
+        17.667,
+        27.667,
+        39.667,
+        53.667
+      ],
+      "avg_tr_xis": [
+        0.191,
+        0.262,
+        0.3,
+        0.334,
+        0.352,
+        0.372
+      ],
+      "avg_xis": [
+        0.316,
+        0.353,
+        0.377,
+        0.395,
+        0.408,
+        0.418
+      ],
+      "groups": [
+        "3",
+        "4",
+        "5",
+        "6",
+        "7",
+        "8"
+      ],
+      "job_ids": [
+        [],
+        [],
+        [],
+        [],
+        [],
+        []
+      ],
+      "std_create_times": [
+        0.002,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.001
+      ],
+      "std_elapsed_times": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "std_exec_times": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "std_fidelities": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "std_hf_fidelities": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    "start_time": 1796940210.0203524
+  },
+  "quantum_fourier_transform.qft_benchmark (1)": {
+    "api": "qiskit",
+    "backend_id": "statevector_simulator",
+    "circuit_metrics": null,
+    "end_time": 1796940219.184608,
+    "group_metrics": {
+      "avg_create_times": [
+        0.002,
+        0.003,
+        0.003,
+        0.003,
+        0.003,
+        0.003,
+        0.003
+      ],
+      "avg_depths": [
+        9.0,
+        15.0,
+        23.0,
+        33.0,
+        45.0,
+        59.0,
+        75.0
+      ],
+      "avg_elapsed_times": [
+        0.004,
+        0.004,
+        0.004,
+        0.004,
+        0.004,
+        0.004,
+        0.004
+      ],
+      "avg_exec_creating_times": [],
+      "avg_exec_running_times": [],
+      "avg_exec_times": [
+        0.004,
+        0.004,
+        0.004,
+        0.004,
+        0.004,
+        0.004,
+        0.004
+      ],
+      "avg_exec_validating_times": [],
+      "avg_fidelities": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "avg_hf_fidelities": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "avg_tr_depths": [
+        18.0,
+        35.0,
+        58.0,
+        87.0,
+        122.0,
+        163.0,
+        210.0
+      ],
+      "avg_tr_n2qs": [
+        4.0,
+        12.0,
+        24.0,
+        40.0,
+        60.0,
+        84.0,
+        112.0
+      ],
+      "avg_tr_xis": [
+        0.207,
+        0.298,
+        0.345,
+        0.376,
+        0.396,
+        0.409,
+        0.42
+      ],
+      "avg_xis": [
+        0.215,
+        0.368,
+        0.468,
+        0.551,
+        0.604,
+        0.643,
+        0.678
+      ],
+      "groups": [
+        "2",
+        "3",
+        "4",
+        "5",
+        "6",
+        "7",
+        "8"
+      ],
+      "job_ids": [
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        []
+      ],
+      "std_create_times": [
+        0.0,
+        0.001,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "std_elapsed_times": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "std_exec_times": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "std_fidelities": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "std_hf_fidelities": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    "start_time": 1796940220.9772274
+  }
+}
