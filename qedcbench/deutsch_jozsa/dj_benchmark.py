@@ -84,8 +84,10 @@ def get_circuits(
 
 def analyze_and_print_result(qc, result, num_qubits, num_shots, type=None):
     """Compare measured results against expected output and compute fidelity."""
+    print("test: analyze_and_print_result is being called")
     input_size = num_qubits - 1
     counts = result.get_counts(qc)
+
     if verbose: print(f"For type {type} measured: {counts}")
 
     # constant (type=0) should measure all zeros; balanced (type=1) should measure all ones
@@ -94,6 +96,7 @@ def analyze_and_print_result(qc, result, num_qubits, num_shots, type=None):
 
     correct_dist = {key: 1.0}
     fidelity = metrics.polarization_fidelity(counts, correct_dist)
+    print(fidelity)
     return counts, fidelity
 
 

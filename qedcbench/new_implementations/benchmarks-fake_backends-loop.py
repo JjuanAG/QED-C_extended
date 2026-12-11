@@ -9,7 +9,16 @@ import matplotlib.pyplot as plt
 sys.path.append(os.path.abspath(os.path.join(os.path.dirname(__file__), '../../qedclib/qiskit')))
 
 # 2. Add qedcbench directory so your local benchmark modules (like deutsch_jozsa) still work
-sys.path.append(os.path.abspath(os.path.join(os.path.dirname(__file__), '..')))
+qedcbench_dir = os.path.abspath(os.path.join(os.path.dirname(__file__), '..'))
+hhl_qiskit_dir = os.path.join(qedcbench_dir, 'hhl', 'qiskit')
+shors_qiskit_dir = os.path.join(qedcbench_dir, 'shors', 'qiskit')
+
+if qedcbench_dir not in sys.path:
+    sys.path.append(qedcbench_dir)
+if hhl_qiskit_dir not in sys.path:
+    sys.path.append(hhl_qiskit_dir)
+if shors_qiskit_dir not in sys.path:
+    sys.path.append(shors_qiskit_dir)
 
 from deutsch_jozsa import dj_benchmark
 from bernstein_vazirani import bv_benchmark
@@ -17,12 +26,12 @@ from hidden_shift import hs_benchmark
 from quantum_fourier_transform import qft_benchmark
 from grovers import grovers_benchmark
 from phase_estimation import pe_benchmark
-from hhl import hhl_benchmark
+from hhl.qiskit import hhl_benchmark
 from amplitude_estimation import ae_benchmark
 from monte_carlo import mc_benchmark
 from hamiltonian_simulation import hamiltonian_simulation_benchmark
 from vqe import vqe_benchmark
-from shors import shors_benchmark
+from shors.qiskit import shors_benchmark
 
 from qiskit_aer import Aer, AerSimulator
 from qiskit_aer.noise import NoiseModel
@@ -145,17 +154,29 @@ benchmark_specific_configs = [
     {"module": vqe_benchmark, "args": {"method": 1, "api": None}}  # Uses defaults
 ]
 
-benchmark_specific_configs = [
-    {"module": bv_benchmark, "args": {"method": 1}},
-    {"module": ae_benchmark, "args": {"num_state_qubits": 1, "api": None}},  # Uses defaults
-    {"module": dj_benchmark, "args": {"api": None}}
-]
+# benchmark_specific_configs = [
+#     {"module": bv_benchmark, "args": {"method": 1}},
+#     {"module": ae_benchmark, "args": {"num_state_qubits": 1, "api": None}},  # Uses defaults
+#     {"module": dj_benchmark, "args": {"api": None}}
+# ]
+
+
+# Backends -------
+
+# backend_configs = [
+#     {"backend": "fake_sherbrooke", "args": {"num_qubits": benchmark_global_configs["max_qubits"], "device": "CPU", "simulation_method": "statevector"}},
+#     {"backend": "fake_kolkata", "args": {"num_qubits": benchmark_global_configs["max_qubits"], "device": "CPU", "simulation_method": "statevector"}},
+#     {"backend": "fake_aachen", "args": {"num_qubits": benchmark_global_configs["max_qubits"], "device": "CPU", "simulation_method": "statevector"}}        
+# ]
+
+# backend_configs = [
+#     {"backend": "statevector_simulator"}      
+# ]
 
 backend_configs = [
-    {"backend": "fake_sherbrooke", "args": {"num_qubits": benchmark_global_configs["max_qubits"], "device": "CPU", "simulation_method": "statevector"}},
-    {"backend": "fake_kolkata", "args": {"num_qubits": benchmark_global_configs["max_qubits"], "device": "CPU", "simulation_method": "statevector"}},
-    {"backend": "fake_aachen", "args": {"num_qubits": benchmark_global_configs["max_qubits"], "device": "CPU", "simulation_method": "statevector"}}        
+    {"backend": "fake_miami", "args": {"num_qubits": benchmark_global_configs["max_qubits"], "device": "CPU", "simulation_method": "statevector"}},      
 ]
+
 
 optimization_levels= [0, 1, 2, 3]  # Optimization levels to test
 
@@ -165,17 +186,17 @@ optimization_levels= [0, 1, 2, 3]  # Optimization levels to test
 for backend_item in backend_configs:
     sim_name = backend_item["backend"]
     sim = ConfigurableBackend(sim_name, **backend_item["args"]).configured_backend()
+    # sim = Aer.get_backend(sim_name)  # Get the backend from Qiskit Aer
     print(sim)  # Print the backend configuration for debugging purposes
     print(f"\n[*] Running on backend: {sim_name}")
 
-    for idx_1, benchmark_item in enumerate(benchmark_specific_configs):
+    for benchmark_item in benchmark_specific_configs:
         benchmark = benchmark_item["module"]
         print(f"\n   [*] Running benchmark: {benchmark.__name__}")
         args = benchmark_item["args"]
         method = args.get("method", None)  # Default method is 1 if not specified
 
-
-        for idx_2, optimization_level in enumerate(optimization_levels):
+        for optimization_level in optimization_levels:
             # print(f"circuit metrics: {metrics.circuit_metrics}")
             print(f"\n      [*] Optimization level: {optimization_level}")
 
@@ -208,15 +229,6 @@ for backend_item in backend_configs:
             # Compute statistics for metrics.
             metrics.aggregate_metrics()  # this function computes aggregate statistics (like mean, median, etc.) for the metrics stored in metrics.circuit_metrics and updates the dictionary accordingly
 
-            # test --------------------------------------------------------------------------
-            # print(f"circuit metrics: {metrics.circuit_metrics}")
-            if idx_1 > 0:
-                print(old_metrics == metrics.circuit_metrics)  # check if the last two circuits are the same (for debugging purposes)
-                print(old_circuits == circuits)  # check if the last two circuits are the same (for debugging purposes)
-            old_metrics = metrics.circuit_metrics
-            old_circuits = circuits
-            # test --------------------------------------------------------------------------
-
             # Save metrics to file
             metrics.data_suffix = f"/opt_lvl{optimization_level}" # Set data_suffix to create subdirectories
             metrics.show_plot_images = False
@@ -241,5 +253,5 @@ for backend_item in backend_configs:
             filters = ["execute", "fidelity", "hf_fidelity", "depth", "2q", "vbplot"]
 
             # Plot the metrics.
-            # metrics.end_metrics()
+            metrics.end_metrics()
             metrics.plot_metrics(subtitle, filters=filters)

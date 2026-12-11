@@ -333,7 +333,6 @@ def get_group_metrics():
 # Aggregate metrics for a specific group, creating average across circuits in group
 def aggregate_metrics_for_group (group):
     group = str(group)
-
     # skip if already aggregated
     if group in group_metrics["groups"]:
         return
@@ -921,8 +920,8 @@ def save_app_metrics(benchmark_name, method=None,
     else:
         app_key = benchmark_name
 
-    # original code -----------------
-    # backend_id = get_backend_id()
+    # original code -----------------  NOTE: In order for the notebook "benchmarks-fake_backends-loop.py" to run, this part need to be commented out
+    backend_id = get_backend_id()
     # original code -----------------
 
     # experimental code -------------

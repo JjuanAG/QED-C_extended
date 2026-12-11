@@ -143,12 +143,39 @@ exec_args = dict(
     exec_options = {"optimization_level": 2, "device": "CPU", "simulation_method": "statevector", "nonesense": "value"},                                       # leave current noise setting unchanged
 )
 
+exec_args = dict(
+    backend_id = "statevector_simulator",  # fake backend for testing
+    exec_options = {"optimization_level": 2, "device": "CPU"}
+)
+
 # Loop ------------------------------------------------------------------------------
 
-# benchmarks = [dj_benchmark, bv_benchmark, hs_benchmark, qft_benchmark, grovers_benchmark, pe_benchmark, hhl_benchmark, ae_benchmark, mc_benchmark, hamiltonian_simulation_benchmark, vqe_benchmark, shors_benchmark]
-benchmarks = [bv_benchmark, dj_benchmark, hs_benchmark]
-fake_backend_ids = ["fake_sherbrooke", "fake_auckland", "fake_aachen"]  # TODO: there are some fake backends in "https://quantum.cloud.ibm.com/docs/en/api/qiskit-ibm-runtime/fake-provider-fake-auckland#qiskit_ibm_runtime.fake_provider" that still need the prefix "v2" to be added to the backend name (like fake_kolkata). The source code does not yet take this into account
+# for the mc benchmark
+MIN_STATE_QUBITS = 1
+
+benchmark_specific_configs = [
+    {"module": ae_benchmark, "args": {"num_state_qubits": 1, "api": None}},  # Uses defaults
+    {"module": bv_benchmark, "args": {"method": 1}},
+    {"module": dj_benchmark, "args": {"api": None}},  # Uses defaults
+    {"module": grovers_benchmark, "args": {"use_mcx_shim": False, "api": None}},  # Uses defaults
+    {"module": hamiltonian_simulation_benchmark, "args": {"method": 1, "hamiltonian": "heisenberg", "use_XX_YY_ZZ_gates": False, "random_pauli_flag": False, "init_state": None, "K": None, "t": None, "api": None}},  # Uses defaults
+    {"module": hhl_benchmark, "args": {"method": 1, "use_best_widths": None, "min_register_qubits": 1, "min_input_qubits": None, "max_input_qubits": None, "min_clock_qubits": None, "max_clock_qubits": None, "api": None}},  # Uses defaults
+    {"module": hs_benchmark, "args": {"method": 1, "input_value": None, "api": None,}},  # Uses defaults
+    {"module": mc_benchmark, "args": {"method": 2, "epsilon": 0.05, "degree": 2, "num_state_qubits": MIN_STATE_QUBITS, "api": None,}},  # Uses defaults
+    {"module": pe_benchmark, "args": {"use_midcircuit_measurement": False, "init_phase": None, "api": None}},  # Uses defaults
+    {"module": qft_benchmark, "args": {"method": 1, "use_midcircuit_measurement": False, "input_value": None, "api": None}},  # Uses defaults
+    {"module": shors_benchmark, "args": {"method": 1, "api": None}},  # Uses defaults. TODO: shors_benchmark does not contain the argument "skip_qubits" in its get_circuits() function
+    {"module": vqe_benchmark, "args": {"method": 1, "api": None}}  # Uses defaults
+]
+
+
+benchmarks = [bv_benchmark, dj_benchmark, ae_benchmark, grovers_benchmark, hamiltonian_simulation_benchmark, hhl_benchmark, hs_benchmark, mc_benchmark, pe_benchmark, qft_benchmark, shors_benchmark, vqe_benchmark]
+# fake_backend_ids = ["fake_sherbrooke", "fake_auckland", "fake_aachen"]  # TODO: there are some fake backends in "https://quantum.cloud.ibm.com/docs/en/api/qiskit-ibm-runtime/fake-provider-fake-auckland#qiskit_ibm_runtime.fake_provider" that still need the prefix "v2" to be added to the backend name (like fake_kolkata). The source code does not yet take this into account
+# fake_backend_ids = ["statevector_simulator"]
+fake_backend_ids = ["fake_miami"]  
 optimization_levels = [0, 1, 2, 3]
+
+
 
 
 for backend_id in fake_backend_ids:
@@ -180,19 +207,20 @@ for backend_id in fake_backend_ids:
             metrics.do_app_charts_with_all_metrics = True  # TODO: this does not work, because the function plot_all_app_metrics() is not called in the current "run" function. We need to implement our own "run" function to satisfy the conditions and specifications of our new functionalities and objectives. Things missing in the current "run" function:
             ############ test
 
+            print(exec_args)
             # Run the benchmark
             benchmark.run(**app_args, **exec_args, draw_circuits=False)
-            fig, axes = get_plt_objects(storage_type='bar')  # Retrieve the figure and axes from the plot_metrics function
+            # fig, axes = get_plt_objects(storage_type='bar')  # Retrieve the figure and axes from the plot_metrics function
             # fig, axes = get_plt_objects(storage_type='volumetric')  # Retrieve the figure and axes from the plot_metrics function
-            optimization_figures_and_axes.append((fig, axes))
+            # optimization_figures_and_axes.append((fig, axes))
 
-        print(f"Optimization figures for {backend_id}: {optimization_figures_and_axes}")
-        combined_fig, combined_axs = combine_optimization_plots(
-                optimization_figures_and_axes, 
-                optimization_levels, 
-                benchmark.__name__, 
-                backend_id
-            )
+        # print(f"Optimization figures for {backend_id}: {optimization_figures_and_axes}")
+        # combined_fig, combined_axs = combine_optimization_plots(
+        #         optimization_figures_and_axes, 
+        #         optimization_levels, 
+        #         benchmark.__name__, 
+        #         backend_id
+        #     )
 
 
 # TODO: we still have to take into account the specific arguments for each benchmark, as they may have different required parameters.
